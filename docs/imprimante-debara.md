@@ -83,5 +83,20 @@ Două circuite dedicate de la tablou, fiecare pe cablul lui:
 - Prize: câte o priză Schuko 16 A cu împământare pentru fiecare imprimantă, fără prelungitoare.
 - Fiecare circuit cu nulul lui; nu se împart nulurile între circuite.
 - Pe viitor: Kobra 3 și Halot One încap pe circuitul 1 (~2650 W, 11,5 A); Frank și Mini ar avea nevoie de un circuit 3 (1900 W, 8,3 A).
-- De verificat: puterea aprobată din contract și automatul general, ca să nu sară cel general când se încălzesc toate.
+- Distanța tablou–debara: 20 m. Căderea de tensiune pe 3x2,5 mm² la 16 A: ~4,5 V (1,9%), sub limita de 3%. 2,5 mm² e suficient.
+- Automat general: C32 (~7360 W). Cele 4 imprimante pornite odată: 4750 W (20,7 A), rămân ~2600 W (11,3 A) pentru restul casei.
+- Toate 8 imprimantele pornite odată: 7150 W (31 A), adică la limita generalului. Când vor fi toate, se pornesc pe rând.
 - Conectarea în tablou o face un electrician autorizat ANRE.
+
+### Listă de materiale (2 circuite, 20 m)
+
+| Material | Cantitate |
+|---|---|
+| Cablu CYY-F 3x2,5 mm² | 2 x 22 m = 44 m (o rolă de 50 m) |
+| RCBO 1P+N, 16 A, curba C, 30 mA, tip A | 2 |
+| Priză dublă Schuko 16 A cu împământare | 2 |
+| Doze pentru prize (aparente sau îngropate) | 2 |
+| Canal de cablu ~25x16 mm sau tub 20 mm | ~20 m |
+| Cleme, dibluri, etichete C1/C2 | după nevoie |
+
+Cu al treilea circuit (Frank + Mini): încă 22 m de cablu (total ~66 m), încă un RCBO și încă o priză dublă.
