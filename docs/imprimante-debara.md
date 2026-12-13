@@ -68,3 +68,20 @@ Varianta cu 2 circuite merge doar cu regula: niciodată două imprimante grele p
 - https://store.creality.com/ca/products/k1-max-3d-printer-premium-combo
 - https://www.creality.com/pages/compare-k1-flagship-series
 - https://www.tomshardware.com/reviews/creality-halot-one-plus-resin-3d-printer
+
+## Plan pentru cablul nou (H2S, X2D, K1, K1 Max)
+
+Două circuite dedicate de la tablou, fiecare pe cablul lui:
+
+| Circuit | Imprimante | Vârf dacă pornesc odată |
+|---|---|---|
+| 1 | H2S + K1 | 2150 W (9,3 A) |
+| 2 | X2D + K1 Max | 2600 W (11,3 A) |
+
+- Cablu: CYY-F 3x2,5 mm² pe fiecare circuit (până la ~25 m; peste, 3x4 mm²).
+- Protecție: câte un RCBO (diferențial + automat) 16 A, curba C, 30 mA, tip A, pe fiecare circuit.
+- Prize: câte o priză Schuko 16 A cu împământare pentru fiecare imprimantă, fără prelungitoare.
+- Fiecare circuit cu nulul lui; nu se împart nulurile între circuite.
+- Pe viitor: Kobra 3 și Halot One încap pe circuitul 1 (~2650 W, 11,5 A); Frank și Mini ar avea nevoie de un circuit 3 (1900 W, 8,3 A).
+- De verificat: puterea aprobată din contract și automatul general, ca să nu sară cel general când se încălzesc toate.
+- Conectarea în tablou o face un electrician autorizat ANRE.
