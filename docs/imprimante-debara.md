@@ -1,0 +1,58 @@
+# Imprimante 3D din debara: listă și calcul de putere
+
+Ultima actualizare: 2026-12-13. Alimentare: 230 V. Circuitul actual din debara nu e cunoscut.
+
+## Imprimante
+
+| # | Imprimantă | Tip | Vârf (încălzire) | Medie la printare | Sursa cifrelor |
+|---|---|---|---|---|---|
+| 1 | Bambu Lab H2S | FDM | 1800 W | ~200 W (PC: 330 W) | wiki Bambu |
+| 2 | Bambu Lab X2S | FDM | ~1600 W | ~250 W (PC: ~550 W) | estimat după X2D; de verificat |
+| 3 | Creality K1 Max | FDM | 1000 W | ~200 W | Creality |
+| 4 | Creality K1 | FDM | 350 W | ~120 W | Creality |
+| 5 | Anycubic Kobra 3 | FDM | ~400 W | ~120 W | neconfirmat oficial |
+| 6 | Creality Halot One | SLA (rășină) | ~100 W | ~50 W | estimare |
+| 7 | „Frank” (construcție proprie) | FDM | 1500 W | ~400 W (presupus) | de la proprietar |
+| 8 | Mini (construcție proprie) | FDM | 400 W | ~120 W (presupus) | de la proprietar |
+| | **Total** | | **7150 W (31 A)** | **~1460 W (6,3 A)** | |
+
+Valorile marcate „estimat”, „neconfirmat” sau „presupus” trebuie verificate cu un wattmetru de priză.
+
+## Concluzii
+
+- Toate pornite odată: 31 A. Nu încap pe un singur circuit de 16 A.
+- Pornite pe rând: vârf ~3060 W (13,3 A). Tot peste limita sigură de ~12,8 A (80% din 16 A).
+- Imprimantele „grele” sunt H2S, X2S, Frank și K1 Max. Oricare două care se încălzesc în același timp trag 2500–3400 W.
+
+## Împărțirea recomandată: 3 circuite dedicate
+
+Fiecare circuit: 16 A, cablu Cu 2,5 mm², diferențial 30 mA.
+
+| Circuit | Imprimante | Vârf |
+|---|---|---|
+| A | H2S + Kobra 3 + Halot One | 2300 W (10,0 A) |
+| B | X2S + K1 + Mini | 2350 W (10,2 A) |
+| C | Frank + K1 Max | 2500 W (10,9 A) |
+
+Varianta cu 2 circuite merge doar cu regula: niciodată două imprimante grele pe același circuit în același timp (automatizat cu prize smart).
+
+## Căldură și ventilație
+
+- Căldura degajată: ~1,5 kW în medie, până la ~2 kW cu PC/ABS.
+- Ca debaraua să fie cel mult cu ~10 °C peste cameră: extracție de ~450 m³/h, cu aer proaspăt care intră jos.
+- Halot One: rășina vrea 20–30 °C și scoate vapori, deci are nevoie de ventilație.
+
+## Siguranță
+
+- Lucrarea la tablou o face un electrician autorizat ANRE.
+- Nu lega prelungitoare unul în altul.
+- Pune un detector de fum în debara.
+
+## Surse
+
+- https://wiki.bambulab.com/en/h2/manual/h2s-faq
+- https://wiki.bambulab.com/en/general/power-consumption
+- https://www.solidprint3d.co.uk/wp-content/uploads/2026/04/Bambu-Lab-X2D-3d-printer-specification.pdf
+- https://store.creality.com/ca/products/k1-max-3d-printer-premium-combo
+- https://www.creality.com/pages/compare-k1-flagship-series
+- https://www.tomshardware.com/reviews/creality-halot-one-plus-resin-3d-printer
