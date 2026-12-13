@@ -7,7 +7,7 @@ Ultima actualizare: 2026-12-13. Alimentare: 230 V. Circuitul actual din debara n
 | # | Imprimantă | Tip | Vârf (încălzire) | Medie la printare | Sursa cifrelor |
 |---|---|---|---|---|---|
 | 1 | Bambu Lab H2S | FDM | 1800 W | ~200 W (PC: 330 W) | wiki Bambu |
-| 2 | Bambu Lab X2S | FDM | ~1600 W | ~250 W (PC: ~550 W) | estimat după X2D; de verificat |
+| 2 | Bambu Lab X2D | FDM | 1600 W | ~250 W (PC: ~550 W) | fișa tehnică Bambu |
 | 3 | Creality K1 Max | FDM | 1000 W | ~200 W | Creality |
 | 4 | Creality K1 | FDM | 350 W | ~120 W | Creality |
 | 5 | Anycubic Kobra 3 | FDM | ~400 W | ~120 W | neconfirmat oficial |
@@ -18,11 +18,22 @@ Ultima actualizare: 2026-12-13. Alimentare: 230 V. Circuitul actual din debara n
 
 Valorile marcate „estimat”, „neconfirmat” sau „presupus” trebuie verificate cu un wattmetru de priză.
 
+## Situația actuală (2026-12-13)
+
+H2S, X2D, K1 Max și K1 sunt pe același cablu 2 x 1,5 mm² (fără fir de împământare).
+
+- Vârf dacă pornesc toate patru odată: 4750 W (20,7 A).
+- Vârf dacă pornesc pe rând: ~2370 W (10,3 A).
+- Medie la printare: ~770 W (3,3 A); cu PC ~1200 W (5,2 A).
+- Cablul de 1,5 mm² e făcut pentru 10 A. Două imprimante grele care se încălzesc odată (~3400 W, 14,8 A) îl suprasolicită.
+- Lipsește împământarea, iar H2S, X2D și K1 Max au pat încălzit la 230 V și carcasă metalică.
+- De înlocuit cu cablu 3 x 2,5 mm² (cu împământare), pe circuit de 16 A cu diferențial 30 mA.
+
 ## Concluzii
 
 - Toate pornite odată: 31 A. Nu încap pe un singur circuit de 16 A.
 - Pornite pe rând: vârf ~3060 W (13,3 A). Tot peste limita sigură de ~12,8 A (80% din 16 A).
-- Imprimantele „grele” sunt H2S, X2S, Frank și K1 Max. Oricare două care se încălzesc în același timp trag 2500–3400 W.
+- Imprimantele „grele” sunt H2S, X2D, Frank și K1 Max. Oricare două care se încălzesc în același timp trag 2500–3400 W.
 
 ## Împărțirea recomandată: 3 circuite dedicate
 
@@ -31,7 +42,7 @@ Fiecare circuit: 16 A, cablu Cu 2,5 mm², diferențial 30 mA.
 | Circuit | Imprimante | Vârf |
 |---|---|---|
 | A | H2S + Kobra 3 + Halot One | 2300 W (10,0 A) |
-| B | X2S + K1 + Mini | 2350 W (10,2 A) |
+| B | X2D + K1 + Mini | 2350 W (10,2 A) |
 | C | Frank + K1 Max | 2500 W (10,9 A) |
 
 Varianta cu 2 circuite merge doar cu regula: niciodată două imprimante grele pe același circuit în același timp (automatizat cu prize smart).
