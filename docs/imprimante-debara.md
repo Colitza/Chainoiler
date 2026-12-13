@@ -115,6 +115,12 @@ Pași:
 - Interzis: împământare la țevi de apă, calorifere sau țeava de gaz.
 - Puntea PE–N din prize nu se scoate de mână; schimbarea o decide electricianul.
 
+Constatat la tabloul de palier: 3 faze + nul (4 fire), fără fir verde-galben separat. Blocul e pe sistemul vechi TN-C: nulul face și rol de împământare (PEN). Nu există PE separat de tras la apartament.
+
+- Soluția corectă: separarea PE–N la intrarea în bloc sau priză de pământ pentru bloc, prin asociație.
+- Până atunci: RCBO 30 mA pe fiecare circuit din debara.
+- Fiind 3 faze pe palier, se poate cere distribuitorului racord trifazat pentru apartament (contract și contor noi). Ar rezolva limita generalului C32.
+
 ### Restul casei și generalul C32
 
 Casa are: mașină de spălat (~2000 W), plită cu inducție (3500–7400 W), cuptor (~3000 W), boiler 50 l (~1500–2000 W), frigider (~150 W), 2 televizoare (~200 W).
