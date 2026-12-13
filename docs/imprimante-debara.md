@@ -98,6 +98,17 @@ Un singur cablu de la tabloul casei (20 m) până la un tablou nou în debara.
 
 Tablou de 12 module, cu bare de nul și de împământare.
 
+### Împământarea (lipsește în casă)
+
+Situația actuală: casa nu are priză de pământ; firul de împământare din prize e legat la nul (N).
+
+- Pericol: dacă nulul se întrerupe sau se inversează cu faza, carcasele metalice ale imprimantelor (H2S, X2D, K1 Max etc.) ajung la 230 V.
+- Soluția: priză de pământ pentru toată casa, făcută și măsurată de electrician (buletin PRAM), ideal sub 4 Ω.
+  - 2–3 electrozi OL-Zn de 1,5–2 m, bătuți la ~3 m unul de altul, legați cu platbandă OL-Zn 25x4 mm îngropată la ~0,6–0,8 m.
+  - Piesă de separație la intrarea în casă, apoi conductor de împământare la tabloul casei.
+- După priza de pământ: împământarea (PE) separată de nul peste tot. Firul verde-galben din 3x4 mm² merge pe bara PE din tabloul debara, separat de bara N.
+- Puntea PE–N din prize nu se scoate de mână până nu există priza de pământ; schimbarea o decide electricianul.
+
 ### Restul casei și generalul C32
 
 Casa are: mașină de spălat (~2000 W), plită cu inducție (3500–7400 W), cuptor (~3000 W), boiler 50 l (~1500–2000 W), frigider (~150 W), 2 televizoare (~200 W).
@@ -124,6 +135,7 @@ Casa are: mașină de spălat (~2000 W), plită cu inducție (3500–7400 W), cu
 | Tub scurt pentru trecerile prin pereți / canal de protecție în zone expuse | după nevoie |
 | Ventilator de extracție ~450 m³/h + tubulatură | 1 |
 | Etichete C1–C4 | |
+| Priză de pământ: 2–3 electrozi OL-Zn 1,5–2 m, platbandă OL-Zn 25x4 mm (~10 m), piesă de separație | 1 set |
 
 Conectarea în tabloul casei și verificarea finală (împământare, test diferențiale) le face un electrician autorizat ANRE.
 
