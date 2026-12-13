@@ -78,6 +78,11 @@ Un singur cablu de la tabloul casei (20 m) până la un tablou nou în debara.
 - În tabloul casei: automat C25 (1P+N sau 2P) pentru linia spre debara. Nu C32, ca să sară înaintea generalului C32.
 - Cablu ales: CYY-F 3x4 mm² (cupru), 20 m. Cădere de tensiune la 25 A: ~4,4 V (1,9%), sub limita de 3%.
 - Pe 3x4 mm² rămâne automat C25; nu se mărește la C32. Cablul nu se trece prin izolație termică și nu se strânge în mănunchi cu alte cabluri.
+- Montaj: aparent, prins direct pe perete cu cleme (fără tub). Așa cablul se răcește mai bine (~36 A capacitate), deci C25 e în regulă.
+- Cleme pentru cablu rotund de ~11–12 mm, la cel mult ~30 cm pe orizontală și ~40 cm pe verticală, plus câte una la 5–10 cm de fiecare cot.
+- Trasee doar drepte (orizontal/vertical), ca să nu fie găurit pe viitor. Raza la coturi: cel puțin ~5 cm.
+- La trecerea prin pereți: o bucată de tub în gaură. Unde poate fi lovit (jos, lângă uși, în zone de trecere): o bucată de canal de protecție.
+- Departe de țevi de gaz, cuptor, boiler și alte surse de căldură.
 - Debaraua poate trage maximum 25 A (~5750 W). Cele 4 imprimante de acum, pornite odată: 4750 W, încap. Toate 8 (7150 W) nu: pornire pe rând.
 - Dacă tabloul casei are deja un diferențial de 30 mA înaintea liniei, în debara nu se mai pune încă unul de 30 mA (sar amândouă). Se discută cu electricianul.
 
@@ -115,7 +120,8 @@ Casa are: mașină de spălat (~2000 W), plită cu inducție (3500–7400 W), cu
 | Cablu CYY-F 3x2,5 mm², tablou debara → prize | ~10–15 m |
 | Priză dublă Schuko 16 A cu împământare | 4 |
 | Doze pentru prize | 4 |
-| Canal de cablu sau tub (traseul de 20 m) | ~20 m |
+| Cleme pentru cablu rotund ~11–12 mm (cu cui sau diblu) | ~80 buc. |
+| Tub scurt pentru trecerile prin pereți / canal de protecție în zone expuse | după nevoie |
 | Ventilator de extracție ~450 m³/h + tubulatură | 1 |
 | Etichete C1–C4 | |
 
