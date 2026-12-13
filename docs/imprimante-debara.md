@@ -76,7 +76,8 @@ Un singur cablu de la tabloul casei (20 m) până la un tablou nou în debara.
 ### Alimentarea tabloului din debara
 
 - În tabloul casei: automat C25 (1P+N sau 2P) pentru linia spre debara. Nu C32, ca să sară înaintea generalului C32.
-- Cablu: CYY-F 3x6 mm² (recomandat) sau minimum 3x4 mm², 20 m. Cădere de tensiune la 25 A: ~2,9 V (1,3%) pe 6 mm², ~4,4 V (1,9%) pe 4 mm².
+- Cablu ales: CYY-F 3x4 mm² (cupru), 20 m. Cădere de tensiune la 25 A: ~4,4 V (1,9%), sub limita de 3%.
+- Pe 3x4 mm² rămâne automat C25; nu se mărește la C32. Cablul nu se trece prin izolație termică și nu se strânge în mănunchi cu alte cabluri.
 - Debaraua poate trage maximum 25 A (~5750 W). Cele 4 imprimante de acum, pornite odată: 4750 W, încap. Toate 8 (7150 W) nu: pornire pe rând.
 - Dacă tabloul casei are deja un diferențial de 30 mA înaintea liniei, în debara nu se mai pune încă unul de 30 mA (sar amândouă). Se discută cu electricianul.
 
@@ -105,7 +106,7 @@ Casa are: mașină de spălat (~2000 W), plită cu inducție (3500–7400 W), cu
 
 | Material | Cantitate |
 |---|---|
-| Cablu CYY-F 3x6 mm² (sau 3x4 mm²), tablou casă → debara | 22 m |
+| Cablu CYY-F 3x4 mm², tablou casă → debara | 22 m |
 | Automat C25 (1P+N sau 2P) în tabloul casei | 1 |
 | Tablou 12 module cu bare N și PE | 1 |
 | Separator 2P 40 A | 1 |
