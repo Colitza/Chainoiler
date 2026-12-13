@@ -69,7 +69,58 @@ Varianta cu 2 circuite merge doar cu regula: niciodată două imprimante grele p
 - https://www.creality.com/pages/compare-k1-flagship-series
 - https://www.tomshardware.com/reviews/creality-halot-one-plus-resin-3d-printer
 
-## Plan pentru cablul nou (H2S, X2D, K1, K1 Max)
+## Plan: tablou secundar în debara (varianta aleasă)
+
+Un singur cablu de la tabloul casei (20 m) până la un tablou nou în debara.
+
+### Alimentarea tabloului din debara
+
+- În tabloul casei: automat C25 (1P+N sau 2P) pentru linia spre debara. Nu C32, ca să sară înaintea generalului C32.
+- Cablu: CYY-F 3x6 mm² (recomandat) sau minimum 3x4 mm², 20 m. Cădere de tensiune la 25 A: ~2,9 V (1,3%) pe 6 mm², ~4,4 V (1,9%) pe 4 mm².
+- Debaraua poate trage maximum 25 A (~5750 W). Cele 4 imprimante de acum, pornite odată: 4750 W, încap. Toate 8 (7150 W) nu: pornire pe rând.
+- Dacă tabloul casei are deja un diferențial de 30 mA înaintea liniei, în debara nu se mai pune încă unul de 30 mA (sar amândouă). Se discută cu electricianul.
+
+### Tabloul din debara
+
+| Poziție | Aparat | Ce alimentează | Vârf |
+|---|---|---|---|
+| General | Separator 2P 40 A | tot tabloul | |
+| C1 | RCBO 16 A, C, 30 mA, tip A | H2S + K1 | 2150 W (9,3 A) |
+| C2 | RCBO 16 A, C, 30 mA, tip A | X2D + K1 Max | 2600 W (11,3 A) |
+| C3 | RCBO 16 A, C, 30 mA, tip A | Frank + Mini | 1900 W (8,3 A) |
+| C4 | RCBO 10 A, C, 30 mA, tip A | Kobra 3 + Halot One + ventilator + lumină | ~700 W (3 A) |
+
+Tablou de 12 module, cu bare de nul și de împământare.
+
+### Restul casei și generalul C32
+
+Casa are: mașină de spălat (~2000 W), plită cu inducție (3500–7400 W), cuptor (~3000 W), boiler 50 l (~1500–2000 W), frigider (~150 W), 2 televizoare (~200 W).
+
+- Doar plita, cuptorul, boilerul și mașina de spălat pot trece de 7360 W (C32) și fără imprimante.
+- Imprimantele în timpul printării: ~770 W (cele 4 de acum), ~1460 W (toate 8). Încălzirile: până la 4750 W.
+- Reguli: imprimantele grele se pornesc pe rând și nu în timp ce se gătește; boilerul pe programator noaptea.
+- Dacă generalul sare des: cerere de mărire a puterii aprobate la distribuitor.
+
+### Listă de materiale
+
+| Material | Cantitate |
+|---|---|
+| Cablu CYY-F 3x6 mm² (sau 3x4 mm²), tablou casă → debara | 22 m |
+| Automat C25 (1P+N sau 2P) în tabloul casei | 1 |
+| Tablou 12 module cu bare N și PE | 1 |
+| Separator 2P 40 A | 1 |
+| RCBO 16 A, curba C, 30 mA, tip A | 3 |
+| RCBO 10 A, curba C, 30 mA, tip A | 1 |
+| Cablu CYY-F 3x2,5 mm², tablou debara → prize | ~10–15 m |
+| Priză dublă Schuko 16 A cu împământare | 4 |
+| Doze pentru prize | 4 |
+| Canal de cablu sau tub (traseul de 20 m) | ~20 m |
+| Ventilator de extracție ~450 m³/h + tubulatură | 1 |
+| Etichete C1–C4 | |
+
+Conectarea în tabloul casei și verificarea finală (împământare, test diferențiale) le face un electrician autorizat ANRE.
+
+## Plan anterior (2 cabluri direct din tabloul casei, înlocuit de cel de mai sus)
 
 Două circuite dedicate de la tablou, fiecare pe cablul lui:
 
