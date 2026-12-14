@@ -120,6 +120,7 @@ Constatat la tabloul de palier: 3 faze + nul (4 fire), fără fir verde-galben s
 
 - Soluția corectă: separarea PE–N la intrarea în bloc sau priză de pământ pentru bloc, prin asociație.
 - Până atunci: RCBO 30 mA pe fiecare circuit din debara.
+- Cablul se trage oricum cu 3 fire (3x4), iar prizele din debara cu împământare. Firul verde-galben leagă toate carcasele între ele (bara PE din tabloul debara). Capătul dinspre tabloul casei îl leagă electricianul, acum sau când blocul are împământare.
 - Fiind 3 faze pe palier, se poate cere distribuitorului racord trifazat pentru apartament (contract și contor noi). Ar rezolva limita generalului C32.
 
 ### Restul casei și generalul C32
