@@ -76,7 +76,8 @@ Un singur cablu de la tabloul casei (20 m) până la un tablou nou în debara.
 ### Alimentarea tabloului din debara
 
 - În tabloul casei: automat C25 (1P+N sau 2P) pentru linia spre debara. Nu C32, ca să sară înaintea generalului C32.
-- Cablu ales: CYY-F 3x4 mm² (cupru), 20 m. Cădere de tensiune la 25 A: ~4,4 V (1,9%), sub limita de 3%.
+- Cablu ales: CYY-F 3x4 mm² (cupru, fir rigid), sau echivalentul VVG-ng(A)-LS 3x4 (greu inflamabil). Nu PVS 3x4: e cablu flexibil pentru aparate și prelungitoare, nu pentru instalație fixă.
+- Lungime: 20 m. Cădere de tensiune la 25 A: ~4,4 V (1,9%), sub limita de 3%.
 - Pe 3x4 mm² rămâne automat C25; nu se mărește la C32. Cablul nu se trece prin izolație termică și nu se strânge în mănunchi cu alte cabluri.
 - Montaj: aparent, prins direct pe perete cu cleme (fără tub). Așa cablul se răcește mai bine (~36 A capacitate), deci C25 e în regulă.
 - Cleme pentru cablu rotund de ~11–12 mm, la cel mult ~30 cm pe orizontală și ~40 cm pe verticală, plus câte una la 5–10 cm de fiecare cot.
