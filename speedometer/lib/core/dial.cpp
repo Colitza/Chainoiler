@@ -96,6 +96,7 @@ const char* glyph(char c) {
     case 'P': return "060000303041414242333303";
     case 'R': return "0600003030414142423333032346";
     case 'T': return "004020262026";
+    case 'F': return "400000060333";
     case 'A': return "062020461434";
     case 'L': return "00060646";
     case 'I': return "2026";
@@ -202,7 +203,16 @@ void sideBar(uint16_t* fb, bool left, float frac, uint16_t on, bool background) 
     line(fb, polar(a, 306), polar(a, 372), 11, background ? rgb(26, 28, 32) : on);
   }
 }
-// Harta in cercul central, cu viteza pe o banda jos si semnalizarile deasupra.
+void drawCard(uint16_t* fb, const Card& c, int cx, int cy, uint16_t col) {
+  int x0 = cx - c.w / 2, y0 = cy - c.h / 2;
+  for (int y = 0; y < c.h; y++)
+    for (int x = 0; x < c.w; x++) {
+      uint8_t v = c.px[y * c.w + x];
+      if (v) blend(fb[(y0 + y) * DIAL + x0 + x], col, v / 3.0f);
+    }
+}
+
+// Harta sau indicatiile in cercul central, cu viteza pe o banda jos si semnalizarile deasupra.
 void navView(uint16_t* fb, const DialState& s, const char* speed) {
   constexpr int R = NAV_SIZE / 2, BAND = 150;  // banda incepe la 150 px sub centru
   for (int y = -R; y < R; y++) {
@@ -212,9 +222,17 @@ void navView(uint16_t* fb, const DialState& s, const char* speed) {
     if (y >= BAND) {
       uint16_t bg = y < BAND + 3 ? GREY : PANEL;
       for (int i = 0; i < 2 * h; i++) d[i] = bg;
+    } else if (!s.nav) {
+      for (int i = 0; i < 2 * h; i++) d[i] = rgb(20, 22, 27);
     } else {
       memcpy(d, s.nav + (y + R) * NAV_SIZE + R - h, 2 * h * sizeof(uint16_t));
     }
+  }
+  if (!s.nav) {
+    drawCard(fb, s.cards->card[CARD_ICON - 1], 400, 222, GREEN);
+    drawCard(fb, s.cards->card[CARD_DISTANCE - 1], 400, 350, WHITE);
+    drawCard(fb, s.cards->card[CARD_STREET - 1], 400, 446, WHITE);
+    drawCard(fb, s.cards->card[CARD_ETA - 1], 400, 524, GREY);
   }
   text(fb, speed, C, 603, 13, 13, WHITE, 0.08f);
   text(fb, "km/h", C, 664, 2.4f, 2.6f, GREY);
@@ -299,7 +317,14 @@ void dialDraw(uint16_t* fb, const DialLayers& l, const DialState& s) {
 
   float v = s.kmh < 0 ? 0 : (s.kmh > 199 ? 199 : s.kmh);
   snprintf(b, sizeof b, "%d", (int)(v + 0.5f));
-  if (s.nav) {
+  if (s.pin >= 0) {
+    snprintf(b, sizeof b, "%06ld", (long)(s.pin % 1000000));
+    text(fb, "PIN TELEFON", C, 250, 4.5f, 4.5f, GREY);
+    text(fb, b, C, 360, 12, 12, WHITE);
+    icons(fb, s.lamps, true);
+    return;
+  }
+  if (s.nav || s.cards) {
     navView(fb, s, b);
     if (!isnan(s.volts)) sideBar(fb, true, frac(s.volts, 11, 15), voltColor(s.volts), false);
     if (!isnan(s.tempC)) sideBar(fb, false, frac(s.tempC, 20, 140), tempColor(s.tempC), false);

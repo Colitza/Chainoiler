@@ -162,6 +162,7 @@ void setup() {
   if (!screen) { Serial.println("EROARE: ecran sau PSRAM"); return; }
   loadWifi();
   navImage = (uint16_t*)ps_malloc(NAV_PIXELS * 2);
+  if (!turnsBegin()) Serial.println("EROARE: Bluetooth");
   if (!navImage || !navBegin(wifiName, wifiPass)) Serial.println("EROARE: navigatia nu porneste");
 }
 
@@ -207,7 +208,11 @@ void loop() {
   if (t > 1767000000) s.minutes = (t / 60) % 1440;
   // Presiunea uleiului cu motorul pornit are prioritate: revine bordul complet.
   bool oilAlarm = (s.lamps & LAMP_OIL) && realRpm > 0;
-  if (navImage && navLatest(navImage) && !oilAlarm) s.nav = navImage;
+  if (!oilAlarm) {
+    if (navImage && navLatest(navImage)) s.nav = navImage;  // harta ceruta explicit din telefon
+    else s.cards = turnsLatest();
+  }
+  if (kmh == 0) s.pin = turnsPin();  // niciodata din mers
   dialDraw(displayBackBuffer(), layers, s);
   displayFlip();
 }

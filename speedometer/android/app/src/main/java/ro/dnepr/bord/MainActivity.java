@@ -2,28 +2,37 @@ package ro.dnepr.bord;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.NotificationManager;
+import android.content.ComponentName;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.Color;
 import android.media.projection.MediaProjectionManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.Settings;
 import android.text.InputType;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
-/** Porneste si opreste trimiterea ecranului; parola se ia de pe bord cu comanda "wifi". */
+/** Indicatiile prin Bluetooth (modul obisnuit) si dublarea ecranului prin WiFi. */
 public class MainActivity extends Activity {
-    private static final int REQ_CAPTURE = 1;
+    private static final int REQ_CAPTURE = 1, REQ_BLUETOOTH = 2;
     private final Handler ui = new Handler(Looper.getMainLooper());
     private SharedPreferences prefs;
     private EditText password;
-    private TextView status;
+    private TextView status, navStatus;
+    private final ImageView[] cards = new ImageView[4];
+    private Button access;
     private Button toggle;
 
     @Override
@@ -36,6 +45,30 @@ public class MainActivity extends Activity {
         root.setPadding(pad, pad * 3, pad, pad);
 
         label(root, "Dnepr Bord", 28);
+        label(root, "1. Indicații (telefonul în buzunar)", 20);
+        access = new Button(this);
+        access.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)));
+        root.addView(access);
+        Button pair = new Button(this);
+        pair.setText("Asociază bordul");
+        pair.setOnClickListener(v -> {
+            if (BoardLink.allowed(this)) BoardLink.get(this).pair();
+            else requestPermissions(BoardLink.permissions(), REQ_BLUETOOTH);
+        });
+        root.addView(pair);
+        navStatus = label(root, "", 14);
+        label(root, "Ce apare pe bord:", 14);
+        LinearLayout screen = new LinearLayout(this);
+        screen.setOrientation(LinearLayout.VERTICAL);
+        screen.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
+        screen.setBackgroundColor(Color.rgb(20, 22, 27));
+        for (int i = 0; i < cards.length; i++) {
+            cards[i] = new ImageView(this);
+            if (i == 0) cards[i].setColorFilter(Color.rgb(40, 230, 70));
+            screen.addView(cards[i]);
+        }
+        root.addView(screen);
+        label(root, "2. Harta întreagă (ecranul aprins)", 20);
         label(root, "Parola WiFi a bordului", 16);
         password = new EditText(this);
         password.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
@@ -63,7 +96,9 @@ public class MainActivity extends Activity {
         status = label(root, "", 16);
         label(root, "Ține telefonul vertical și cu ecranul aprins. Bordul arată tot ce e pe ecran, "
                 + "inclusiv notificările. Pornește navigația înainte de plecare.", 14);
-        setContentView(root);
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(root);
+        setContentView(scroll);
         if (Build.VERSION.SDK_INT >= 33) {
             requestPermissions(new String[] {Manifest.permission.POST_NOTIFICATIONS}, 0);
         }
@@ -102,8 +137,21 @@ public class MainActivity extends Activity {
                 .putExtra("parola", prefs.getString("parola", "")));
     }
 
+    @Override
+    public void onRequestPermissionsResult(int request, String[] names, int[] results) {
+        super.onRequestPermissionsResult(request, names, results);
+        if (request == REQ_BLUETOOTH && BoardLink.allowed(this)) BoardLink.get(this).pair();
+    }
+
     private final Runnable refresh = new Runnable() {
         @Override public void run() {
+            boolean ok = getSystemService(NotificationManager.class).isNotificationListenerAccessGranted(
+                    new ComponentName(MainActivity.this, NavListener.class));
+            access.setText(ok ? "Acces la indicații: activ" : "Permite citirea indicațiilor");
+            BoardLink link = BoardLink.get(MainActivity.this);
+            navStatus.setText(link.status + "\n" + link.lastSeen);
+            Bitmap[] now = link.preview;
+            for (int i = 0; i < cards.length; i++) cards[i].setImageBitmap(now[i]);
             status.setText(MirrorService.status);
             toggle.setText(MirrorService.running ? "Oprește" : "Trimite ecranul pe bord");
             ui.postDelayed(this, 500);

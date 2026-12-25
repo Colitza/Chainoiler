@@ -4,6 +4,7 @@
 #include <math.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "cards.h"
 
 constexpr int DIAL = 800;
 constexpr size_t DIAL_PIXELS = (size_t)DIAL * DIAL;
@@ -28,6 +29,8 @@ struct DialState {
   uint64_t tripMm = 0;
   uint8_t lamps = 0;     // masti Lamp, 1 = aprins
   const uint16_t* nav = nullptr;  // NAV_PIXELS, sau nullptr = bordul normal
+  const NavCards* cards = nullptr;  // indicatii de viraj, daca nu e harta
+  int32_t pin = -1;                 // codul de asociere Bluetooth, cat e cerut
 };
 
 // Memoria e data din afara (PSRAM pe ESP32). Fiecare camp: DIAL_PIXELS elemente,

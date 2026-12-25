@@ -59,6 +59,19 @@ int main() {
     const uint8_t big[] = {'M','T','N','1',0,0,0,17}, junk[] = {'G','E','T',' ','/',' ','H','T'}, neg[] = {'M','T','N','1',255,255,255,255};
     for (const uint8_t* h : {big, junk, neg}) { p.reset(); memcpy(p.target(), h, 8); p.received(8); CHECK(p.bad() && p.wanted() == 0); }
   }
+  { // indicatii: imagine 4x2 in doua pachete; pachetele gresite nu strica ce e afisat
+    static CardReceiver r; static NavCards c; const Card& k = c.card[CARD_DISTANCE - 1];
+    const uint8_t a[] = {2, 1, 0, 4, 0, 2, 0x02}, b[] = {2, 2, 0xC4};       // 3x0, 5x3
+    CHECK(r.packet(a, 7, c) == CardReceiver::ALIVE && k.w == 0);
+    CHECK(r.packet(b, 3, c) == CardReceiver::UPDATED);
+    CHECK(k.w == 4 && k.h == 2 && k.px[2] == 0 && k.px[3] == 3 && k.px[7] == 3);
+    CHECK(r.packet(b, 3, c) == CardReceiver::NOTHING);                      // fara inceput
+    const uint8_t over[] = {2, 3, 0, 4, 0, 2, 0xFF}, small[] = {2, 3, 0, 4, 0, 2, 0xC0}, huge[] = {2, 3, 255, 255, 255, 255, 0xFF}, badId[] = {9, 3, 0, 1, 0, 1, 0};
+    for (const uint8_t* p : {over, small, huge, badId}) CHECK(r.packet(p, 7, c) == CardReceiver::NOTHING);
+    CHECK(k.w == 4 && k.px[0] == 0);
+    for (size_t n = 0; n < 6; n++) CHECK(r.packet(a, n, c) == CardReceiver::NOTHING);
+    const uint8_t clr[] = {255, 3}; CHECK(r.packet(clr, 2, c) == CardReceiver::CLEARED && k.w == 0);
+  }
   { // valori extreme: fara scriere in afara memoriei (rulat cu ASan)
     std::vector<uint16_t> bg(DIAL_PIXELS), fb(DIAL_PIXELS), col(ARC_CAPACITY); std::vector<uint32_t> pix(ARC_CAPACITY);
     DialLayers l; l.background = bg.data(); l.arcPix = pix.data(); l.arcCol = col.data();
@@ -70,6 +83,9 @@ int main() {
       std::vector<uint16_t> nav(NAV_PIXELS, 0x1234); s.nav = nav.data();
       dialDraw(fb.data(), l, s);
       CHECK(fb[400 * DIAL + 400] == 0x1234);       // harta e in centru
+      static NavCards full; for (int i = 0; i < CARD_COUNT; i++) { full.card[i].w = CARD_MAX[i].w; full.card[i].h = CARD_MAX[i].h; memset(full.card[i].px, 3, CARD_CAPACITY); }
+      s.nav = nullptr; s.cards = &full; dialDraw(fb.data(), l, s);
+      s.pin = 123456; dialDraw(fb.data(), l, s);
     }
     dialDraw(fb.data(), l, DialState());
   }

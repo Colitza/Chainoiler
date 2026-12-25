@@ -12,9 +12,33 @@ o placă reală. Pinii vin din schema Waveshare, iar inițializarea ecranului di
 
 ## Navigația de pe telefon (Android 10+)
 
-![Navigație](docs/preview-nav.png)
+Aplicația din `android/` are două moduri. Dacă merg amândouă, bordul arată harta.
 
-Aplicația din `android/` trimite ecranul telefonului pe bord prin WiFi. Merge cu orice aplicație de
+### 1. Indicații prin Bluetooth, cu telefonul în buzunar
+
+![Indicații](docs/preview-turns.png)
+
+Aplicația citește notificarea de navigație și trimite săgeata, distanța, strada și ora sosirii.
+
+| Aplicație | Indicații |
+|---|---|
+| Google Maps, OsmAnd | ținta principală; textul depinde de versiune, verifică în aplicație |
+| Waze | doar dacă pune distanța în notificare, neverificat |
+| Wikiloc | improbabil: folosește modul 2 |
+
+1. Apasă „Permite citirea indicațiilor” și activează Dnepr Bord. Android dă acces la toate
+   notificările; aplicația le folosește doar pe cele de navigație și nu trimite nimic pe internet.
+   Dacă opțiunea e blocată: Setări > Aplicații > Dnepr Bord > meniul ⋮ > Permite setările restricționate.
+2. Pornește o navigație: în aplicație vezi exact ce ar apărea pe bord, **chiar și fără placă**.
+3. Cu motocicleta oprită, apasă „Asociază bordul” și scrie PIN-ul afișat pe bord. O singură dată.
+
+Dacă indicațiile dispar după un timp, scoate aplicația de la optimizarea bateriei.
+
+### 2. Harta întreagă prin WiFi, cu ecranul aprins
+
+![Hartă](docs/preview-nav.png)
+
+Aplicația trimite ecranul telefonului pe bord prin WiFi. Merge cu orice aplicație de
 hărți: Google Maps, Waze, OsmAnd, Wikiloc. Harta din imagine e fictivă.
 
 1. Conectează bordul la calculator și dă comanda `wifi`: afișează rețeaua și parola, unice plăcii.
@@ -29,7 +53,8 @@ hărți: Google Maps, Waze, OsmAnd, Wikiloc. Harta din imagine e fictivă.
 - Alege traseul înainte de plecare. Bordul nu controlează telefonul.
 
 Compilare: `cd android && gradle assembleDebug` (JDK 17+, Android SDK 35, Gradle 8.13+). Aplicația nu a
-fost încă probată pe un telefon, iar fluiditatea hărții se poate măsura doar cu placa reală.
+fost încă probată pe un telefon. Bluetooth-ul, WiFi-ul și fluiditatea hărții se pot verifica doar cu
+placa reală; ambele trec prin cipul ESP32-C6, al cărui firmware din fabrică poate cere actualizare.
 
 ## Dimensiuni și limite
 
