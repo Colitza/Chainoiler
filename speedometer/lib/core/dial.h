@@ -7,6 +7,9 @@
 
 constexpr int DIAL = 800;
 constexpr size_t DIAL_PIXELS = (size_t)DIAL * DIAL;
+// Harta de la telefon: patrat din care se vede cercul central.
+constexpr int NAV_SIZE = 560;
+constexpr size_t NAV_PIXELS = (size_t)NAV_SIZE * NAV_SIZE;
 constexpr int DIAL_MAX_RPM = 7000;
 constexpr int DIAL_RED_RPM = 6000;   // estimare: pune turatia maxima din manualul tau
 
@@ -24,6 +27,7 @@ struct DialState {
   uint64_t totalMm = 0;
   uint64_t tripMm = 0;
   uint8_t lamps = 0;     // masti Lamp, 1 = aprins
+  const uint16_t* nav = nullptr;  // NAV_PIXELS, sau nullptr = bordul normal
 };
 
 // Memoria e data din afara (PSRAM pe ESP32). Fiecare camp: DIAL_PIXELS elemente,

@@ -202,7 +202,33 @@ void sideBar(uint16_t* fb, bool left, float frac, uint16_t on, bool background) 
     line(fb, polar(a, 306), polar(a, 372), 11, background ? rgb(26, 28, 32) : on);
   }
 }
+// Harta in cercul central, cu viteza pe o banda jos si semnalizarile deasupra.
+void navView(uint16_t* fb, const DialState& s, const char* speed) {
+  constexpr int R = NAV_SIZE / 2, BAND = 150;  // banda incepe la 150 px sub centru
+  for (int y = -R; y < R; y++) {
+    int h = (int)sqrtf((float)(R * R - y * y));
+    if (h > R - 1) h = R - 1;
+    uint16_t* d = fb + ((int)C + y) * DIAL + (int)C - h;
+    if (y >= BAND) {
+      uint16_t bg = y < BAND + 3 ? GREY : PANEL;
+      for (int i = 0; i < 2 * h; i++) d[i] = bg;
+    } else {
+      memcpy(d, s.nav + (y + R) * NAV_SIZE + R - h, 2 * h * sizeof(uint16_t));
+    }
+  }
+  text(fb, speed, C, 603, 13, 13, WHITE, 0.08f);
+  text(fb, "km/h", C, 664, 2.4f, 2.6f, GREY);
+  if (s.lamps & LAMP_NEUTRAL) text(fb, "N", 262, 590, 6, 8, GREEN);
+  for (int dir = -1; dir <= 1; dir += 2)
+    if (s.lamps & (dir < 0 ? LAMP_LEFT : LAMP_RIGHT)) {
+      float x = C + dir * 180;
+      line(fb, {x, 260}, {x, 260}, 84, PANEL);
+      turnArrow(fb, x, 260, dir, GREEN);
+    }
+}
 float frac(float v, float lo, float hi) { v = (v - lo) / (hi - lo); return v < 0 ? 0 : (v > 1 ? 1 : v); }
+uint16_t voltColor(float v) { return v >= 11.8f && v <= 15.0f ? GREEN : RED; }
+uint16_t tempColor(float t) { return t < 110 ? GREEN : (t < 125 ? AMBER : RED); }
 }  // namespace
 
 void dialPrepare(DialLayers& l) {
@@ -273,6 +299,13 @@ void dialDraw(uint16_t* fb, const DialLayers& l, const DialState& s) {
 
   float v = s.kmh < 0 ? 0 : (s.kmh > 199 ? 199 : s.kmh);
   snprintf(b, sizeof b, "%d", (int)(v + 0.5f));
+  if (s.nav) {
+    navView(fb, s, b);
+    if (!isnan(s.volts)) sideBar(fb, true, frac(s.volts, 11, 15), voltColor(s.volts), false);
+    if (!isnan(s.tempC)) sideBar(fb, false, frac(s.tempC, 20, 140), tempColor(s.tempC), false);
+    icons(fb, s.lamps & ~(LAMP_LEFT | LAMP_RIGHT | LAMP_NEUTRAL), true);
+    return;
+  }
   text(fb, b, C - 8, 342, 25, 25, WHITE, 0.08f);
 
   if (s.minutes >= 0) {
@@ -286,14 +319,13 @@ void dialDraw(uint16_t* fb, const DialLayers& l, const DialState& s) {
   text(fb, b, C, 508, 3.4f, 3.4f, GREY);
 
   if (!isnan(s.volts)) {
-    bool ok = s.volts >= 11.8f && s.volts <= 15.0f;
-    sideBar(fb, true, frac(s.volts, 11, 15), ok ? GREEN : RED, false);
+    sideBar(fb, true, frac(s.volts, 11, 15), voltColor(s.volts), false);
     snprintf(b, sizeof b, "%.1fV", (double)(s.volts < 0 ? 0 : (s.volts > 99 ? 99 : s.volts)));
   } else snprintf(b, sizeof b, "--V");
   text(fb, b, 236, 578, 3.8f, 3.8f, WHITE);
   if (!isnan(s.tempC)) {
     int temp = s.tempC < -40 ? -40 : (s.tempC > 300 ? 300 : (int)s.tempC);
-    sideBar(fb, false, frac(s.tempC, 20, 140), temp < 110 ? GREEN : (temp < 125 ? AMBER : RED), false);
+    sideBar(fb, false, frac(s.tempC, 20, 140), tempColor(s.tempC), false);
     snprintf(b, sizeof b, "%d*C", temp);
   } else snprintf(b, sizeof b, "--*C");
   text(fb, b, 564, 578, 3.8f, 3.8f, WHITE);

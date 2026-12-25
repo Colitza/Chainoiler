@@ -6,6 +6,7 @@
 #include "board.h"
 #include "dial.h"
 #include "display.h"
+#include "navlink.h"
 #include "speed.h"
 
 static WheelConfig wheel;
@@ -18,6 +19,8 @@ static uint8_t sparksPerRev = 1, lampInvert = 0, brightness = 100;
 static float voltScale = 7.8f;  // (68k + 10k) / 10k
 static bool screen = false, demo = false;
 static DialLayers layers;
+static uint16_t* navImage = nullptr;
+static String wifiName, wifiPass;
 
 static const struct { int pin; uint8_t lamp; } LAMP_PINS[] = {
     {PIN_OIL, LAMP_OIL}, {PIN_CHARGE, LAMP_CHARGE}, {PIN_NEUTRAL, LAMP_NEUTRAL},
@@ -68,6 +71,7 @@ static void command(const String& line, bool moving) {
   String cmd = sp < 0 ? line : line.substring(0, sp), arg = sp < 0 ? "" : line.substring(sp + 1);
   long v = arg.length() ? arg.toInt() : -1;
   if (cmd == "demo") { demo = !demo; return; }
+  if (cmd == "wifi") { Serial.printf("retea=%s parola=%s\n", wifiName.c_str(), wifiPass.c_str()); return; }
   if (cmd != "info" && moving) { Serial.println("Doar cu motocicleta oprita."); return; }
   collectPulses();
   int h, m;
@@ -82,7 +86,7 @@ static void command(const String& line, bool moving) {
     timeval tv = {1767225600 + h * 3600 + m * 60, 0};  // data nu conteaza, doar ora
     settimeofday(&tv, nullptr);
   } else if (cmd != "info") {
-    Serial.println("circ <mm> | magneti <1-8> | scantei <1-4> | total <km> | volt <masurat> | ora <HH:MM> | inv <0-127> | demo | info");
+    Serial.println("circ <mm> | magneti <1-8> | scantei <1-4> | total <km> | volt <masurat> | ora <HH:MM> | inv <0-127> | wifi | demo | info");
     return;
   }
   Serial.printf("circ=%lu magneti=%u scantei=%u inv=%u total=%llu m impulsuri roata=%lu bobina=%lu volt=%.2f\n",
@@ -119,6 +123,17 @@ static void handleButton() {
   was = down;
 }
 
+// Parola se genereaza o data, diferita pentru fiecare placa.
+static void loadWifi() {
+  wifiName = "Dnepr-MT10";
+  wifiPass = prefs.getString("wifi", "");
+  if (wifiPass.length() == 10) return;
+  static const char ABC[] = "abcdefghjkmnpqrstuvwxyz23456789";
+  wifiPass = "";
+  for (int i = 0; i < 10; i++) wifiPass += ABC[esp_random() % (sizeof ABC - 1)];
+  prefs.putString("wifi", wifiPass);
+}
+
 static bool startScreen() {
   layers.background = (uint16_t*)ps_malloc(DIAL_PIXELS * 2);
   layers.arcPix = (uint32_t*)ps_malloc(ARC_CAPACITY * 4);
@@ -144,7 +159,10 @@ void setup() {
   attachInterrupt(digitalPinToInterrupt(PIN_IGNITION), onSpark, FALLING);
   // Fara ecran, kilometrajul si consola functioneaza in continuare.
   screen = startScreen();
-  if (!screen) Serial.println("EROARE: ecran sau PSRAM");
+  if (!screen) { Serial.println("EROARE: ecran sau PSRAM"); return; }
+  loadWifi();
+  navImage = (uint16_t*)ps_malloc(NAV_PIXELS * 2);
+  if (!navImage || !navBegin(wifiName, wifiPass)) Serial.println("EROARE: navigatia nu porneste");
 }
 
 void loop() {
@@ -187,6 +205,9 @@ void loop() {
   s.tripMm = odo.tripMm();
   time_t t = time(nullptr);
   if (t > 1767000000) s.minutes = (t / 60) % 1440;
+  // Presiunea uleiului cu motorul pornit are prioritate: revine bordul complet.
+  bool oilAlarm = (s.lamps & LAMP_OIL) && realRpm > 0;
+  if (navImage && navLatest(navImage) && !oilAlarm) s.nav = navImage;
   dialDraw(displayBackBuffer(), layers, s);
   displayFlip();
 }

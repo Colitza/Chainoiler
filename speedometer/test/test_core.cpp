@@ -1,6 +1,7 @@
 #include <math.h>
 #include <stdio.h>
 #include <vector>
+#include "../lib/core/frames.h"
 #include "../lib/core/speed.h"
 #include "../lib/core/dial.h"
 static int fails = 0;
@@ -49,6 +50,15 @@ int main() {
     CHECK(o.shouldSave(false)); o.markSaved(); CHECK(!o.shouldSave(true));
     o.resetTrip(); CHECK(o.tripMm() == 0); CHECK(o.shouldSave(false)); CHECK(o.totalMm() == 2111000ull);
   }
+  { // protocol: doua imagini primite octet cu octet, apoi gunoi
+    uint8_t buf[16]; FrameParser p(buf, sizeof buf); int frames = 0;
+    const uint8_t in[] = {'M','T','N','1',0,0,0,3,7,8,9,'M','T','N','1',0,0,0,1,5};
+    for (uint8_t b : in) { CHECK(p.wanted() > 0); *p.target() = b;
+      if (p.received(1)) { frames++; CHECK(buf[0] == (frames == 1 ? 7 : 5)); p.next(); } }
+    CHECK(frames == 2 && !p.bad());
+    const uint8_t big[] = {'M','T','N','1',0,0,0,17}, junk[] = {'G','E','T',' ','/',' ','H','T'}, neg[] = {'M','T','N','1',255,255,255,255};
+    for (const uint8_t* h : {big, junk, neg}) { p.reset(); memcpy(p.target(), h, 8); p.received(8); CHECK(p.bad() && p.wanted() == 0); }
+  }
   { // valori extreme: fara scriere in afara memoriei (rulat cu ASan)
     std::vector<uint16_t> bg(DIAL_PIXELS), fb(DIAL_PIXELS), col(ARC_CAPACITY); std::vector<uint32_t> pix(ARC_CAPACITY);
     DialLayers l; l.background = bg.data(); l.arcPix = pix.data(); l.arcCol = col.data();
@@ -57,6 +67,9 @@ int main() {
     for (float v : {-5.f, 0.f, 9999.f}) {
       DialState s; s.kmh = s.rpm = s.volts = s.tempC = v; s.minutes = 1439; s.totalMm = s.tripMm = ~0ull; s.lamps = 255;
       dialDraw(fb.data(), l, s);
+      std::vector<uint16_t> nav(NAV_PIXELS, 0x1234); s.nav = nav.data();
+      dialDraw(fb.data(), l, s);
+      CHECK(fb[400 * DIAL + 400] == 0x1234);       // harta e in centru
     }
     dialDraw(fb.data(), l, DialState());
   }

@@ -10,6 +10,27 @@ poziții, fază lungă, neutru, semnalizare stânga/dreapta.
 o placă reală. Pinii vin din schema Waveshare, iar inițializarea ecranului din
 [exemplul oficial](https://github.com/waveshareteam/ESP32-P4-WIFI6-Touch-LCD-XC).
 
+## Navigația de pe telefon (Android 10+)
+
+![Navigație](docs/preview-nav.png)
+
+Aplicația din `android/` trimite ecranul telefonului pe bord prin WiFi. Merge cu orice aplicație de
+hărți: Google Maps, Waze, OsmAnd, Wikiloc. Harta din imagine e fictivă.
+
+1. Conectează bordul la calculator și dă comanda `wifi`: afișează rețeaua și parola, unice plăcii.
+2. Instalează aplicația pe telefon, scrie parola și apasă „Trimite ecranul pe bord”.
+3. Acceptă conectarea la `Dnepr-MT10` și capturarea **întregului ecran**.
+4. Deschide harta, cu telefonul vertical. Din glisor alegi ce parte a ecranului se vede.
+
+- Bordul arată singur harta când o primește și revine la normal după 3 secunde fără semnal.
+- Dacă se aprinde martorul de ulei cu motorul pornit, revine imediat bordul complet.
+- Doar aplicația folosește WiFi-ul bordului; hărțile rămân pe datele mobile.
+- Telefonul trebuie să stea cu ecranul aprins, deci pune-l la încărcat. Pe bord apar și notificările lui.
+- Alege traseul înainte de plecare. Bordul nu controlează telefonul.
+
+Compilare: `cd android && gradle assembleDebug` (JDK 17+, Android SDK 35, Gradle 8.13+). Aplicația nu a
+fost încă probată pe un telefon, iar fluiditatea hărții se poate măsura doar cu placa reală.
+
 ## Dimensiuni și limite
 
 - Exterior 115 mm, imagine Ø 87,6 mm. Locașul MT-10 are aproximativ 80 mm, deci bordul stă
@@ -90,6 +111,7 @@ Pentru revizia 1.x, schimbă în `platformio.ini` `board` în `esp32-p4` (necomp
 
 | Comandă | Efect |
 |---|---|
+| `wifi` | arată rețeaua și parola pentru telefon |
 | `demo` | plimbă viteza și turația, doar cu motorul oprit |
 | `info` | setări și impulsuri |
 | `circ 2110` | circumferința roții, mm |
