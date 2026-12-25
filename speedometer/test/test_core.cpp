@@ -29,6 +29,16 @@ int main() {
     for (int i = 0; i < 6; i++, t += 30000) p.onPulse(t);
     CHECK(fabsf(speedKmh(p.snapshot(), c, t - 30000) - 60) < 0.01f);
   }
+  { // turatie: 3000 rpm, 1 scanteie/rotatie, cu ricoseuri de la bobina
+    PulseCounter p; p.configure(4, rpmMinUs(1)); uint32_t t = 7;
+    for (int i = 0; i < 10; i++, t += 20000) { CHECK(p.onPulse(t)); CHECK(!p.onPulse(t + 300)); }
+    CHECK(fabsf(engineRpm(p.snapshot(), 1, t - 20000) - 3000) < 0.1f);
+    CHECK(fabsf(engineRpm(p.snapshot(), 2, t - 20000) - 1500) < 0.1f);
+    CHECK(engineRpm(p.snapshot(), 1, t + 600000) == 0);
+  }
+  CHECK(fabsf(ntcCelsius(1650) - 25) < 0.1f);
+  CHECK(fabsf(ntcCelsius(300) - 87.7f) < 0.2f);  // 1 kohm
+  CHECK(isnan(ntcCelsius(3300)) && isnan(ntcCelsius(0)));
   { // un singur impuls nu inseamna viteza
     PulseCounter p; p.configure(c); p.onPulse(5); CHECK(speedKmh(p.snapshot(), c, 6) == 0);
   }
@@ -39,9 +49,16 @@ int main() {
     CHECK(o.shouldSave(false)); o.markSaved(); CHECK(!o.shouldSave(true));
     o.resetTrip(); CHECK(o.tripMm() == 0); CHECK(o.shouldSave(false)); CHECK(o.totalMm() == 2111000ull);
   }
-  { // valori extreme: fara scriere in afara framebufferului (rulat cu ASan)
-    std::vector<uint16_t> fb(DIAL * DIAL); drawBackground(fb.data());
-    for (float v : {-5.f, 0.f, 120.f, 159.f}) { DialState s; s.kmh = v; s.totalMm = ~0ull; s.tripMm = ~0ull; s.lamps = 31; drawDynamic(fb.data(), s); s.showTrip = true; drawDynamic(fb.data(), s); }
+  { // valori extreme: fara scriere in afara memoriei (rulat cu ASan)
+    std::vector<uint16_t> bg(DIAL_PIXELS), fb(DIAL_PIXELS), col(ARC_CAPACITY); std::vector<uint32_t> pix(ARC_CAPACITY);
+    DialLayers l; l.background = bg.data(); l.arcPix = pix.data(); l.arcCol = col.data();
+    dialPrepare(l);
+    CHECK(l.arcCount > 0 && l.arcCount < ARC_CAPACITY);  // arcul incape intreg
+    for (float v : {-5.f, 0.f, 9999.f}) {
+      DialState s; s.kmh = s.rpm = s.volts = s.tempC = v; s.minutes = 1439; s.totalMm = s.tripMm = ~0ull; s.lamps = 255;
+      dialDraw(fb.data(), l, s);
+    }
+    dialDraw(fb.data(), l, DialState());
   }
   puts(fails ? "ESEC" : "OK"); return fails != 0;
 }
