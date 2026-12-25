@@ -12,10 +12,22 @@ placă reală. Pinii, timpii și inițializarea ecranului sunt cele din [documen
 
 ## Înainte să cumperi
 
-Măsoară diametrul și adâncimea vitezometrului original și ale locașului lui.
-Codul este scris pentru **Waveshare ESP32-S3-LCD-2.8C** (rotund, 2,8", 480x480, IPS).
-2,8" înseamnă aproximativ 71 mm de imagine, dar producătorul dă **95,86 mm** la dimensiunea exterioară a
-modulului: compar-o cu locașul tău pe desenul din documentație, înainte de comandă.
+Codul este scris pentru **Waveshare ESP32-S3-LCD-2.8C** (rotund, 2,8", 480x480, IPS), varianta
+**fără touch**. Dimensiuni din [desenul producătorului](https://files.waveshare.com/wiki/ESP32-S3-LCD-2.8C/ESP32-S3-LCD-2_8C.zip):
+
+| | mm |
+|---|---|
+| Imagine | Ø 70,13 |
+| Modul, fără touch | 73,00 x 77,59, grosime 8,25 |
+| Cel mai mic cerc care cuprinde modulul | ≈ Ø 83 (imaginea descentrată cu ≈ 5 mm) |
+| Cerc cu imaginea centrată | ≈ Ø 92 |
+
+Ultimele două sunt calculate din desen. Pagina producătorului dă 95,86 mm pentru ambele variante,
+dar desenul variantei fără touch arată cotele de mai sus.
+
+La un locaș de aproximativ 80 mm, modulul **nu intră complet**: colțurile clapetei cu cablul ies puțin.
+Soluția este o carcasă cu gât de sub 80 mm, care intră în locaș cu electronica, și un cap de
+aproximativ 96 mm deasupra, cu ecranul centrat. Măsoară locașul cu șublerul înainte de proiectare.
 Verifică și luminozitatea: un ecran slab nu se citește în soare.
 
 ## Piese
