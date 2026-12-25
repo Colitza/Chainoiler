@@ -57,6 +57,11 @@ public class MainActivity extends Activity {
         });
         root.addView(pair);
         navStatus = label(root, "", 14);
+        Button report = new Button(this);
+        report.setText("Trimite raport de probă");
+        report.setOnClickListener(v -> startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND)
+                .setType("text/plain").putExtra(Intent.EXTRA_TEXT, NavListener.report()), "Raport")));
+        root.addView(report);
         label(root, "Ce apare pe bord:", 14);
         LinearLayout screen = new LinearLayout(this);
         screen.setOrientation(LinearLayout.VERTICAL);

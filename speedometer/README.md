@@ -169,3 +169,8 @@ Păstrează vitezometrul original până validezi totul și întreabă stația I
 ## Teste
 
 `./test/run.sh`
+
+## Probă pe telefon
+
+Google Maps: indicațiile sunt citite corect (confirmat pe telefon). OsmAnd și Waze: nu încă. Butonul „Trimite raport de
+probă” arată exact ce conțin notificările aplicațiilor de navigație, inclusiv numele străzilor.
