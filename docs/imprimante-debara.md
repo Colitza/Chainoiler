@@ -25,6 +25,7 @@ H2S, X2D, K1 Max și K1 sunt pe același prelungitor cu cablu 2 x 1,5 mm² (prob
 - Vârf dacă pornesc toate patru odată: 4750 W (20,7 A).
 - Vârf dacă pornesc pe rând: ~2370 W (10,3 A).
 - Medie la printare: ~770 W (3,3 A); cu PC ~1200 W (5,2 A).
+- Măsurat de proprietar: X2D + H2S + K1 + K1 Max printând PETG, toate odată: sub 1 kW (~4,3 A). Confirmă estimarea.
 - Automatul C16 nu sare repede la 20 A (poate ține minute întregi), deci nu protejează prelungitorul la vârfurile de încălzire.
 - Prelungitorul de 1,5 mm² duce cel mult 16 A desfășurat complet, adesea doar 10 A (vezi eticheta). Două imprimante grele care se încălzesc odată (~3400 W, 14,8 A) îl duc la limită.
 - Lipsește împământarea, iar H2S, X2D și K1 Max au pat încălzit la 230 V și carcasă metalică.
